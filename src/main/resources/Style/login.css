@@ -1,0 +1,78 @@
+/*box*/
+.hBox {
+    -fx-background-color: #f4f7fa;
+}
+.hBoxSmall {
+    -fx-background-color: #ffffff;
+}
+.hBoxBig {
+    -fx-background-radius: 10px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.8), 10, 0, 0, 0);
+}
+.vBox {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.2), 10, 0, 0, 0);
+}
+
+
+
+/*button*/
+.loginButton {
+    /*-fx-background-color: gray;*/
+    -fx-background-color: linear-gradient(to right, #f15435, #d7792f);
+    -fx-background-radius: 5px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.5), 10, 0, 0, 0);
+    -fx-font-family: Arial;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+.loginButton:hover {
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 1), 10, 0, 0, 0);
+    -fx-cursor: hand;
+}
+
+.resetButton {
+    -fx-background-color: ffffff;
+    -fx-font-family: Arial;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+.resetButton:hover {
+    -fx-cursor: hand;
+}
+
+
+
+/*textField*/
+.userNameTextField {
+    -fx-background-color: #f4f7fa;
+    -fx-background-radius: 5px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.2), 10, 0, 0, 0);
+    -fx-prompt-text-fill: #525252;
+}
+.userNameTextField:hover {
+    -fx-effect: dropshadow(three-pass-box, rgba(227, 142, 51), 10, 0, 0, 0);
+    -fx-cursor: text;
+}
+.userNameTextField:focused {
+    -fx-background-color: #f4f7fa;
+    -fx-effect: dropshadow(three-pass-box, rgba(227, 142, 51), 10, 0, 0, 0);
+    -fx-cursor: text;
+}
+
+.passwordTextField {
+    -fx-background-color: #f4f7fa;
+    -fx-background-radius: 5px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.2), 10, 0, 0, 0);
+    -fx-prompt-text-fill: #525252;
+}
+.passwordTextField:hover {
+    -fx-effect: dropshadow(three-pass-box, rgba(227, 142, 51), 10, 0, 0, 0);
+    -fx-cursor: text;
+}
+.passwordTextField:focused {
+    -fx-background-color: #f4f7fa;
+    -fx-effect: dropshadow(three-pass-box, rgba(227, 142, 51), 10, 0, 0, 0);
+    -fx-cursor: text;
+}
