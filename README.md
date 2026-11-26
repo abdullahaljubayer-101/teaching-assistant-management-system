@@ -53,8 +53,8 @@ It's built with **JavaFX + JFoenix** on top of **MySQL**, sends **email notifica
 1. Clone the repo:
 
    ```bash
-   git clone https://github.com/abdullahaljubayer-101/tams.git
-   cd tams
+   git clone https://github.com/abdullahaljubayer-101/teaching-assistant-management-system.git
+   cd teaching-assistant-management-system
    ```
 
 2. Create your `.env` in the project root:
