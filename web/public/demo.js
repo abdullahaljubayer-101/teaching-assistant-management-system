@@ -8,9 +8,11 @@ const address = `${location.origin.replace("http", "ws")}/screen?visitor=${visit
 const MAX_TRIES = 5;
 const IDLE_LIMIT = 10 * 60 * 1000;
 
-// The free server stops the app when a connection is 5 minutes old, so change to a new one before that.
-const RENEW_AFTER = 3 * 60 * 1000;
+// The free server closes a connection after 5 minutes and takes new ones for the same app only in the first
+// 5 minutes. Changing to a new connection in that time keeps the app open for up to 10 minutes.
+const RENEW_AFTER = 140 * 1000;
 const RENEW_AGAIN_AFTER = 3000;
+const MAX_RENEW_TRIES = 3;
 
 let current = null;
 let tries = 0;
@@ -25,7 +27,7 @@ function say(text) {
 }
 
 // With an old app, the new connection takes its place as soon as it works.
-function open(old = null) {
+function open(old = null, renewTries = 0) {
   const box = document.createElement("div");
   screen.append(box);
 
@@ -59,7 +61,11 @@ function open(old = null) {
     box.remove();
 
     // The new connection reached another server, where this visitor's app is not running.
-    if (old && !connected) return setTimeout(renew, RENEW_AGAIN_AFTER, old);
+    if (old && !connected) {
+      if (renewTries < MAX_RENEW_TRIES) setTimeout(renew, RENEW_AGAIN_AFTER, old, renewTries);
+      return;
+    }
+
     if (current && current !== app) return;
 
     current = null;
@@ -67,16 +73,16 @@ function open(old = null) {
     if (isIdle()) return say("The app stopped because nobody was using it. Reload the page to start again.");
     if (++tries > MAX_TRIES) return say("The connection was lost. Please reload the page.");
 
-    say("Connecting again...");
+    say("Starting a fresh copy...");
     setTimeout(open, 1000 * tries);
   });
 }
 
-function renew(app) {
+function renew(app, tries = 0) {
   if (app !== current) return;
 
   if (isIdle()) app.disconnect();
-  else open(app);
+  else open(app, tries + 1);
 }
 
 function isIdle() {

@@ -13,7 +13,7 @@ I built the first version around the end of 2022. Later I rebuilt it with safer 
 
 ### 🔗 [Try the live demo](https://tams-javafx.vercel.app)
 
-It runs in your browser, nothing to install. It works best on a computer, and the first start can take up to a minute.
+It runs in your browser, nothing to install. It works best on a computer, and the first start can take up to a minute. The free demo starts fresh after 5 to 10 minutes.
 
 | Log in as | ID | Password |
 | --- | --- | --- |
