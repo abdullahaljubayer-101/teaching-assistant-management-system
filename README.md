@@ -1,105 +1,119 @@
-# 🎓 TAMS: Teaching Assistant Management System
+# 🎓 Teaching Assistant Management System
 
-![Java](https://img.shields.io/badge/Java-19-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![JavaFX](https://img.shields.io/badge/JavaFX-19-007396?style=flat-square)
-![JFoenix](https://img.shields.io/badge/UI-JFoenix-blueviolet?style=flat-square)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
-![Maven](https://img.shields.io/badge/Maven-C71A36?style=flat-square&logo=apachemaven&logoColor=white)
+<p>
+  <img alt="Java 21+" src="https://img.shields.io/badge/Java-21+-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white">
+  <img alt="JavaFX" src="https://img.shields.io/badge/desktop_app-JavaFX-B84F14?style=for-the-badge">
+  <img alt="MySQL" src="https://img.shields.io/badge/MySQL-optional-4479A1?style=for-the-badge&logo=mysql&logoColor=white">
+  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3FB950?style=for-the-badge">
+</p>
 
-**TAMS** is a desktop app for managing **teaching assistants (TAs)** at a university. Students apply to become TAs, faculty pick TAs for their course sections, and the admin runs the whole process: accounts, sections and when TA selection is open. 🧑‍🏫👩‍🎓
+A desktop app that helps a university choose teaching assistants (TAs). Students apply, a faculty member picks one TA for each class, and the admin runs the whole process.
 
-It's built with **JavaFX + JFoenix** on top of **MySQL**, sends **email notifications** through Gmail, and even has a small built-in **chat** between the admin and faculty.
+I built the first version around the end of 2022. Later I rebuilt it with safer passwords, a cleaner design and no setup.
 
----
+### 🔗 [Try the live demo](https://tams-javafx.vercel.app)
 
-## 👥 Three roles
+It runs in your browser, nothing to install. It works best on a computer, and the first start can take up to a minute.
 
-### 🛡️ Admin
-- Create **student** and **faculty** accounts (with profile photo), and the new user gets an email
-- Enter **section data**: course, title, section, time and number of students
-- Turn **TA selection time** ON or OFF and add other administrators
-- Chat with faculty
+| Log in as | ID | Password |
+| --- | --- | --- |
+| Admin | `admin` | `1234` |
+| Faculty | `faculty1` | `1234` |
+| Student | `student3` | `1234` |
 
-### 👨‍🏫 Faculty
-- See their sections and **select a TA** for each one
-- Candidate students are listed **by CGPA**, with completed credits and whether they want to be a TA
-- Chat with the admin
+All people in the app are made up.
 
-### 🧑‍🎓 Student
-- **Apply for TA**, or withdraw the application
-- See TA status and details once selected
+## 📸 Screenshots
 
-### 🔐 For everyone
-- Login with ID and password
-- **Forgot password** flow: a recovery code is emailed, then you set a new password
-- **Profile page** with photo and **change password** (with an email confirmation)
+![Sections page with courses, class times and their teaching assistants](screenshots/sections.png)
 
-## 🛠️ Tech stack
+| Picking a TA | Chat |
+| --- | --- |
+| ![Faculty member choosing a section and a student](screenshots/faculty.png) | ![Chat between the admin and a faculty member](screenshots/chat.png) |
 
-| Area | Tools |
-| ---- | ----- |
-| Language | Java 19 |
-| UI | JavaFX 19 + FXML, JFoenix |
-| Database | MySQL (JDBC, MySQL Connector/J 8) |
-| Email | JavaMail (Gmail SMTP) |
-| Chat | Java TCP sockets |
-| Build | Maven |
-| Config | `.env` file read by a small `Env` helper class |
+## ✨ What it does
 
-## 🚀 Getting started
+**🛡️ Admin**
 
-**Requirements:** JDK 19+, Maven and a running MySQL server.
+- Create student and faculty accounts, with a photo
+- Add course sections and see who their TAs are
+- Open or close the TA selection, and choose who picks the TAs
 
-1. Clone the repo:
+**👩‍🏫 Faculty**
 
-   ```bash
-   git clone https://github.com/abdullahaljubayer-101/teaching-assistant-management-system.git
-   cd teaching-assistant-management-system
-   ```
+- See the students who applied, with the best CGPA first
+- Pick one TA for each section
 
-2. Create your `.env` in the project root:
+**🧑‍🎓 Student**
 
-   ```bash
-   cp .env.example .env
-   ```
+- Apply for TA with a CGPA of 3.50 or more and at least 80 credits
+- See the section after being picked
 
-   ```env
-   DB_URL=jdbc:mysql://localhost:3307/tams
-   DB_USERNAME=root
-   DB_PASSWORD=
+**🔐 Everyone**
 
-   MAIL_USERNAME=you@gmail.com
-   MAIL_PASSWORD=your_gmail_app_password
-   ```
+- Change the password, or reset it with a code from an email
+- Chat between the admin and a faculty member
 
-   > 💡 For Gmail, use an [App Password](https://support.google.com/accounts/answer/185833), not your normal password.
+## 🚀 Run it on your computer
 
-3. Create a MySQL database called `tams` with the `admin`, `faculty`, `student` and `classes` tables. *(The SQL schema isn't in the repo yet.)*
+You need [Java 21 or newer](https://adoptium.net). Everything else is downloaded the first time.
 
-4. Open the project in **IntelliJ IDEA**, add the jars in `lib/` (JFoenix, JavaMail, Activation, MySQL Connector) as a project library, and run `Login.java`. Keep the working directory set to the project root so the app can find `.env`.
+```bash
+git clone https://github.com/abdullahaljubayer-101/teaching-assistant-management-system.git
+cd teaching-assistant-management-system
+./mvnw javafx:run
+```
 
-   > ⚠️ The jars in `lib/` aren't listed in `pom.xml` yet, so a plain `mvn javafx:run` won't build on its own.
+On Windows, use `mvnw.cmd javafx:run` for the last line.
 
-## 📁 Project structure
+Log in with an account from the table above. To try the chat, press **Open another window** on the login page and log in as the admin in one window and `faculty1` in the other.
+
+Your data is saved in the `data` folder. Delete that folder to start again with the sample data.
+
+<details>
+<summary><b>Optional: MySQL and real emails</b></summary>
+
+<br>
+
+The app has its own small database, and it shows emails on the screen instead of sending them. To use MySQL or send real emails from Gmail, copy the settings file and fill in what you need:
+
+```bash
+cp .env.example .env
+```
+
+For Gmail, use an [app password](https://support.google.com/accounts/answer/185833), not your normal password.
+
+</details>
+
+## 📂 What's inside
 
 ```text
-src/main/
-├── java/com/tams/tams/
-│   ├── Login.java                    # App entry point
-│   ├── LoginController.java, ResetController.java
-│   ├── AdminController.java, CreateStudentACController.java, CreateFacultyACController.java,
-│   │   SectionDataEntryController.java, TAAdminController.java
-│   ├── FacultyController.java, TAFacultyController.java
-│   ├── StudentController.java, ApplyForTAController.java, TAStudentController.java
-│   ├── *ProfileController.java       # Profiles + change password
-│   ├── Server.java, Client.java      # Chat over sockets
-│   ├── DBConnection.java             # MySQL helper
-│   ├── EmailSender.java              # Gmail notifications
-│   └── Env.java                      # Reads .env
-└── resources/com/tams/tams/          # FXML screens
-lib/                                  # Extra jars
-.env.example
+teaching-assistant-management-system/
+├── src/main/
+│   ├── java/tams/
+│   │   ├── Main.java      # starts the app
+│   │   ├── ui/            # what happens on each screen
+│   │   ├── store/         # reads and writes the database
+│   │   ├── chat/          # the chat
+│   │   ├── mail/          # sends emails
+│   │   └── model/         # students, faculty and sections
+│   └── resources/tams/    # how the screens look, and the database tables
+├── web/                   # puts the same app on a web page
+└── screenshots/
 ```
+
+## 🧠 What I practiced
+
+- Giving every role its own pages and rules
+- Working with an SQL database from Java
+- Saving passwords as hashes, so nobody can read them
+- Sending messages between two windows with sockets
+
+The live demo runs the real app on a small server and shows it in the browser with [noVNC](https://novnc.com).
+
+## 📄 License
+
+[MIT](LICENSE). You are free to use, change and share this code.
 
 ---
 

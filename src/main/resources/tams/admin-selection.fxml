@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox styleClass="page" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1" fx:controller="tams.ui.AdminSelectionController">
+    <Label styleClass="page-title" text="TA selection" />
+    <Label styleClass="hint" text="Choose who picks the TAs, then open the selection." />
+    <VBox styleClass="card">
+        <Label fx:id="status" wrapText="true" />
+        <VBox styleClass="field">
+            <Label labelFor="$facultyBox" text="Faculty member" />
+            <ComboBox fx:id="facultyBox" maxWidth="Infinity" promptText="Choose who picks the TAs" />
+        </VBox>
+        <HBox styleClass="row">
+            <Button fx:id="openButton" onAction="#openSelection" styleClass="primary" text="Open selection" />
+            <Button fx:id="closeButton" onAction="#closeSelection" text="Close selection" />
+        </HBox>
+        <Label fx:id="message" wrapText="true" />
+    </VBox>
+</VBox>

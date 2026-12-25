@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox styleClass="page" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1" fx:controller="tams.ui.StudentApplicationController">
+    <Label styleClass="page-title" text="Apply for TA" />
+    <Label styleClass="hint" text="Work as a teaching assistant for one section." />
+    <VBox styleClass="card">
+        <Label fx:id="status" wrapText="true" />
+        <Label fx:id="rule" />
+        <Label fx:id="result" />
+        <Button fx:id="button" onAction="#applyOrWithdraw" styleClass="primary" />
+        <Label fx:id="message" wrapText="true" />
+    </VBox>
+</VBox>

@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<!-- Window manager settings: a plain desktop where windows can be moved, with no menus or taskbar. -->
+<JWM>
+  <Desktops width="1" height="1">
+    <Background type="solid">#d9d2cb</Background>
+  </Desktops>
+  <WindowStyle>
+    <Font>Liberation Sans-11</Font>
+    <Width>1</Width>
+    <Height>26</Height>
+    <Foreground>#ffffff</Foreground>
+    <Background>#8a7f77</Background>
+    <Outline>#8a7f77</Outline>
+    <Active>
+      <Foreground>#ffffff</Foreground>
+      <Background>#963f0e</Background>
+      <Outline>#963f0e</Outline>
+    </Active>
+  </WindowStyle>
+  <Group>
+    <Option>nomin</Option>
+    <Option>nomax</Option>
+  </Group>
+  <FocusModel>click</FocusModel>
+  <MoveMode>opaque</MoveMode>
+</JWM>

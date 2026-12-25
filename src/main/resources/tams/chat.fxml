@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox styleClass="page" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1" fx:controller="tams.ui.ChatController">
+    <Label styleClass="page-title" text="Chat" />
+    <Label styleClass="hint" text="The admin and a faculty member can talk while both have this page open." />
+    <Label fx:id="status" wrapText="true" />
+    <ScrollPane fx:id="scrollPane" VBox.vgrow="ALWAYS" fitToWidth="true" styleClass="messages">
+        <VBox fx:id="messages" styleClass="list" />
+    </ScrollPane>
+    <HBox styleClass="row">
+        <TextField fx:id="field" HBox.hgrow="ALWAYS" disable="true" onAction="#send" promptText="Write a message" />
+        <Button onAction="#send" styleClass="primary" text="Send" />
+    </HBox>
+</VBox>

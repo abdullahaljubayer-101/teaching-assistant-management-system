@@ -1,13 +1,9 @@
-module com.tams.tams {
+module tams {
+    requires jakarta.mail;
+    requires java.sql;
     requires javafx.controls;
     requires javafx.fxml;
-    requires java.sql;
-    requires java.mail;
-    requires java.desktop;
-    requires com.jfoenix;
 
-
-    opens com.tams.tams to javafx.fxml;
-    exports com.tams.tams;
-
+    exports tams;
+    opens tams.ui to javafx.fxml;
 }
